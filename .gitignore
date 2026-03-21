@@ -1,0 +1,4 @@
+*.sql
+temp_sql/
+target/
+.env
