@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forage - Dashboard Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <aside>
+        <h2>Forage Admin</h2>
+        <nav>
+            <ul>
+                <li><a href="#" class="active" onclick="showPage('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="showPage('clients')">Clients</a></li>
+                <li><a href="#" onclick="showPage('devis')">Devis</a></li>
+                <li><a href="#" onclick="showPage('params')">Paramètres</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main id="app">
+        <div class="header">
+            <h1 id="page-title">Dashboard</h1>
+            <button class="btn btn-primary" onclick="loadData()">Rafraîchir</button>
+        </div>
+
+        <div id="content" class="card">
+            <p>Chargement des données...</p>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
