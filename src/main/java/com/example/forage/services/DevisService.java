@@ -17,4 +17,8 @@ public class DevisService {
     public List<Devis> getAllDevis() {
         return devisRepository.findAll();
     }
+
+    public void createDevis(Devis devis) {
+        devisRepository.save(devis);
+    }
 }

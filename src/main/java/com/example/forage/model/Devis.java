@@ -1,32 +1,32 @@
 package com.example.forage.model;
 
-import java.sql.Timestamp;
+import java.sql.Date;
 
 public class Devis {
     private int id;
-    private int idClient;
     private int idTypeDevis;
-    private Timestamp dateCreation;
+    private int idDemande;
     private double montantTotal;
+    private Date daty;
 
     public Devis() {}
 
-    public Devis(int id, int idClient, int idTypeDevis, Timestamp dateCreation, double montantTotal) {
+    public Devis(int id, int idTypeDevis, int idDemande, double montantTotal, Date daty) {
         this.id = id;
-        this.idClient = idClient;
         this.idTypeDevis = idTypeDevis;
-        this.dateCreation = dateCreation;
+        this.idDemande = idDemande;
         this.montantTotal = montantTotal;
+        this.daty = daty;
     }
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
-    public int getIdClient() { return idClient; }
-    public void setIdClient(int idClient) { this.idClient = idClient; }
     public int getIdTypeDevis() { return idTypeDevis; }
     public void setIdTypeDevis(int idTypeDevis) { this.idTypeDevis = idTypeDevis; }
-    public Timestamp getDateCreation() { return dateCreation; }
-    public void setDateCreation(Timestamp dateCreation) { this.dateCreation = dateCreation; }
+    public int getIdDemande() { return idDemande; }
+    public void setIdDemande(int idDemande) { this.idDemande = idDemande; }
     public double getMontantTotal() { return montantTotal; }
     public void setMontantTotal(double montantTotal) { this.montantTotal = montantTotal; }
+    public Date getDaty() { return daty; }
+    public void setDaty(Date daty) { this.daty = daty; }
 }

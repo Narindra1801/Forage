@@ -17,4 +17,8 @@ public class TypeDevisService {
     public List<TypeDevis> getAllTypeDevis() {
         return typeDevisRepository.findAll();
     }
+
+    public void createTypeDevis(TypeDevis typeDevis) {
+        typeDevisRepository.save(typeDevis);
+    }
 }

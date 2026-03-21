@@ -13,8 +13,8 @@ public class DemandeStatusController {
         this.demandeStatusService = demandeStatusService;
     }
 
-    @PostMapping("/{idDemande}/{idStatus}")
-    public void updateStatus(@PathVariable int idDemande, @PathVariable int idStatus) {
-        demandeStatusService.updateDemandeStatus(idDemande, idStatus);
+    @PostMapping("/{idStatus}")
+    public void updateStatus(@PathVariable int idStatus) {
+        demandeStatusService.updateDemandeStatus(idStatus, new java.sql.Date(System.currentTimeMillis()));
     }
 }

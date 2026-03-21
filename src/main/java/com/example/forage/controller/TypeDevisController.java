@@ -19,4 +19,9 @@ public class TypeDevisController {
     public List<TypeDevis> getAllTypeDevis() {
         return typeDevisService.getAllTypeDevis();
     }
+
+    @PostMapping
+    public void addTypeDevis(@RequestBody TypeDevis typeDevis) {
+        typeDevisService.createTypeDevis(typeDevis);
+    }
 }

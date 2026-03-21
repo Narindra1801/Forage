@@ -19,4 +19,9 @@ public class DetailsDevisController {
     public List<DetailsDevis> getDetailsByDevis(@PathVariable int idDevis) {
         return detailsDevisService.getDetailsByDevis(idDevis);
     }
+
+    @PostMapping
+    public void addDetailsDevis(@RequestBody DetailsDevis detail) {
+        detailsDevisService.createDetailsDevis(detail);
+    }
 }

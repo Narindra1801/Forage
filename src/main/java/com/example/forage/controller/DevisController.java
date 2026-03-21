@@ -19,4 +19,9 @@ public class DevisController {
     public List<Devis> getAllDevis() {
         return devisService.getAllDevis();
     }
+
+    @PostMapping
+    public void addDevis(@RequestBody Devis devis) {
+        devisService.createDevis(devis);
+    }
 }

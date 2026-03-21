@@ -2,6 +2,7 @@
 temp_sql/
 target/
 .env.
+deployed.bat
 
 # Maven
 target/

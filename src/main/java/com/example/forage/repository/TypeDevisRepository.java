@@ -11,7 +11,7 @@ import java.util.List;
 public class TypeDevisRepository {
     public List<TypeDevis> findAll() {
         List<TypeDevis> types = new ArrayList<>();
-        String sql = "SELECT * FROM type_devis";
+        String sql = "SELECT * FROM t_type_devis";
         try (Connection conn = dbconnexion.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
@@ -25,5 +25,16 @@ public class TypeDevisRepository {
             e.printStackTrace();
         }
         return types;
+    }
+
+    public void save(TypeDevis typeDevis) {
+        String sql = "INSERT INTO t_type_devis (libelle) VALUES (?)";
+        try (Connection conn = dbconnexion.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, typeDevis.getLibelle());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

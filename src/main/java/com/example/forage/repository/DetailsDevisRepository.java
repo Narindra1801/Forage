@@ -11,7 +11,7 @@ import java.util.List;
 public class DetailsDevisRepository {
     public List<DetailsDevis> findByDevisId(int idDevis) {
         List<DetailsDevis> details = new ArrayList<>();
-        String sql = "SELECT * FROM details_devis WHERE id_devis = ?";
+        String sql = "SELECT * FROM t_details_devis WHERE id_devis = ?";
         try (Connection conn = dbconnexion.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, idDevis);
@@ -21,8 +21,7 @@ public class DetailsDevisRepository {
                         rs.getInt("id"),
                         rs.getInt("id_devis"),
                         rs.getString("libelle"),
-                        rs.getDouble("prix_unitaire"),
-                        rs.getDouble("quantite")
+                        rs.getDouble("montant")
                     ));
                 }
             }
@@ -30,5 +29,18 @@ public class DetailsDevisRepository {
             e.printStackTrace();
         }
         return details;
+    }
+
+    public void save(DetailsDevis detail) {
+        String sql = "INSERT INTO t_details_devis (id_devis, libelle, montant) VALUES (?, ?, ?)";
+        try (Connection conn = dbconnexion.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, detail.getIdDevis());
+            pstmt.setString(2, detail.getLibelle());
+            pstmt.setDouble(3, detail.getMontant());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

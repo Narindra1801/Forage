@@ -17,4 +17,8 @@ public class DetailsDevisService {
     public List<DetailsDevis> getDetailsByDevis(int idDevis) {
         return detailsDevisRepository.findByDevisId(idDevis);
     }
+
+    public void createDetailsDevis(DetailsDevis detail) {
+        detailsDevisRepository.save(detail);
+    }
 }
