@@ -12,7 +12,7 @@ public class DemandeStatusService {
         this.demandeStatusRepository = demandeStatusRepository;
     }
 
-    public void updateDemandeStatus(int idStatus, java.sql.Date daty) {
-        demandeStatusRepository.updateStatus(idStatus, daty);
+    public void updateDemandeStatus(int idDemande, int idStatus, java.sql.Date daty) {
+        demandeStatusRepository.updateStatus(idDemande, idStatus, daty);
     }
 }

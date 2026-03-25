@@ -18,6 +18,7 @@ public class DemandeStatusRepository {
             while (rs.next()) {
                 list.add(new DemandeStatus(
                     rs.getInt("id"),
+                    rs.getInt("id_demande"),
                     rs.getInt("id_status"),
                     rs.getDate("daty")
                 ));
@@ -28,12 +29,13 @@ public class DemandeStatusRepository {
         return list;
     }
 
-    public void updateStatus(int idStatus, Date daty) {
-        String sql = "INSERT INTO t_demande_status (id_status, daty) VALUES (?, ?)";
+    public void updateStatus(int idDemande, int idStatus, Date daty) {
+        String sql = "INSERT INTO t_demande_status (id_demande, id_status, daty) VALUES (?, ?, ?)";
         try (Connection conn = dbconnexion.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setInt(1, idStatus);
-            pstmt.setDate(2, daty);
+            pstmt.setInt(1, idDemande);
+            pstmt.setInt(2, idStatus);
+            pstmt.setDate(3, daty);
             pstmt.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();

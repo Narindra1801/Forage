@@ -34,7 +34,7 @@ function showPage(page) {
             title.innerText = "Suivi des Demandes";
             content.innerHTML = `
                 <div class="header"><h3>Liste des Demandes</h3><button class="btn btn-primary" onclick="showAddDemandeModal()">+ Ajouter</button></div>
-                <table><thead><tr><th>ID</th><th>Client</th><th>District</th><th>Lieu</th><th>Date</th></tr></thead><tbody id="tbody-demandes"></tbody></table>
+                <table><thead><tr><th>ID</th><th>Client</th><th>District</th><th>Lieu</th><th>Date</th><th>Statut</th></tr></thead><tbody id="tbody-demandes"></tbody></table>
             `;
             loadDemandes();
             break;
@@ -72,7 +72,16 @@ async function loadClients() {
 }
 async function loadDemandes() {
     const data = await fetch('/api/demandes').then(res => res.json());
-    document.getElementById('tbody-demandes').innerHTML = data.map(d => `<tr><td>${d.id}</td><td>#${d.idClient}</td><td>${d.district}</td><td>${d.lieu}</td><td>${new Date(d.daty).toLocaleDateString()}</td></tr>`).join('');
+    document.getElementById('tbody-demandes').innerHTML = data.map(d => `
+        <tr>
+            <td>${d.id}</td>
+            <td>${d.clientName || 'Inconnu'}</td>
+            <td>${d.district}</td>
+            <td>${d.lieu}</td>
+            <td>${new Date(d.daty).toLocaleDateString()}</td>
+            <td><span class="badge">${d.status || 'N/A'}</span></td>
+        </tr>
+    `).join('');
 }
 async function loadTypeDevis() {
     const data = await fetch('/api/type-devis').then(res => res.json());

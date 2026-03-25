@@ -103,3 +103,39 @@ async function saveClient(e) { // 1. Déclare une fonction asynchrone (non-bloqu
 ---
 *Ces explications détaillent le rôle précis de chaque instruction pour assurer le bon fonctionnement du système CRUD.*
 
+---
+
+# Guide des Commandes Git
+
+Voici les commandes essentielles pour gérer votre projet :
+
+```bash
+# Voir l'état des fichiers
+git status
+
+# Ajouter toutes les modifications
+git add .
+
+# Enregistrer les modifications avec un message
+git commit -m "votre message ici"
+
+# Envoyer les modifications vers GitHub
+git push origin develop
+
+# Récupérer les dernières modifications du serveur
+git pull origin develop
+
+# Voir l'historique des commits
+git log --oneline
+
+# Créer une nouvelle branche et basculer dessus
+git checkout -b nom_de_ma_branche
+
+# Basculer vers une branche existante
+git checkout nom_de_la_branche
+
+# Voir la liste des branches
+git branch
+```
+
+

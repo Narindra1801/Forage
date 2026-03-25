@@ -8,15 +8,19 @@ public class Demande {
     private String district;
     private String lieu;
     private Date daty;
+    private String status;
+    private String clientName;
 
     public Demande() {}
 
-    public Demande(int id, int idClient, String district, String lieu, Date daty) {
+    public Demande(int id, int idClient, String district, String lieu, Date daty, String status, String clientName) {
         this.id = id;
         this.idClient = idClient;
         this.district = district;
         this.lieu = lieu;
         this.daty = daty;
+        this.status = status;
+        this.clientName = clientName;
     }
 
     public int getId() { return id; }
@@ -29,4 +33,8 @@ public class Demande {
     public void setLieu(String lieu) { this.lieu = lieu; }
     public Date getDaty() { return daty; }
     public void setDaty(Date daty) { this.daty = daty; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public String getClientName() { return clientName; }
+    public void setClientName(String clientName) { this.clientName = clientName; }
 }

@@ -18,7 +18,6 @@ public class StatusRepository {
             while (rs.next()) {
                 statuses.add(new Status(
                     rs.getInt("id"),
-                    rs.getInt("id_demande_status"),
                     rs.getString("libelle")
                 ));
             }
