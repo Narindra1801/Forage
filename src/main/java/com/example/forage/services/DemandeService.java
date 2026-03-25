@@ -21,4 +21,7 @@ public class DemandeService {
     public void createDemande(Demande demande) {
         demandeRepository.save(demande);
     }
+    // public void delete(Long id){
+    //     demandeRepository.deleteByid(id);
+    // }
 }

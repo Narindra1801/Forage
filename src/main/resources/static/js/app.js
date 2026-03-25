@@ -196,8 +196,21 @@ async function viewDetails(idDevis) {
 }
 
 async function loadStats() {
-    const clients = await fetch('/api/clients').then(res => res.json());
-    document.getElementById('total-clients').innerText = clients.length;
-    const demandes = await fetch('/api/demandes').then(res => res.json());
-    document.getElementById('total-demandes').innerText = demandes.length;
+    try {
+        const clients = await fetch('/api/clients').then(res => {
+            if (!res.ok) throw new Error('Erreur chargement clients');
+            return res.json();
+        });
+        document.getElementById('total-clients').innerText = clients.length;
+        
+        const demandes = await fetch('/api/demandes').then(res => {
+            if (!res.ok) throw new Error('Erreur chargement demandes');
+            return res.json();
+        });
+        document.getElementById('total-demandes').innerText = demandes.length;
+    } catch (error) {
+        console.error('Erreur API:', error);
+        document.getElementById('total-clients').innerText = "Erreur";
+        document.getElementById('total-demandes').innerText = "Erreur";
+    }
 }

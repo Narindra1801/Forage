@@ -3,6 +3,8 @@ temp_sql/
 target/
 .env.
 deployed.bat
+README.md
+resumer.md
 
 # Maven
 target/

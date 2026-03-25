@@ -3,6 +3,8 @@ package com.example.forage.repository;
 import com.example.forage.connexion.dbconnexion;
 import com.example.forage.model.Demande;
 import org.springframework.stereotype.Repository;
+// import org.springframework.data.jpa.repository.JpaRepository;
+// import org.springframework.stereotype.Repository;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,4 +45,9 @@ public class DemandeRepository {
             e.printStackTrace();
         }
     }
+
+    // public void deleteByid(Long id) {
+        
+    // }
+
 }
