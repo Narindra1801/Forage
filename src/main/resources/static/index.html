@@ -11,24 +11,26 @@
 </head>
 <body>
     <aside>
-        <h2>Forage Admin</h2>
+        <h2>Forage Admin <h1>ETU003588</h1></h2>
         <nav>
             <ul>
                 <li><a href="#" class="active" onclick="showPage('dashboard')">Dashboard</a></li>
                 <li><a href="#" onclick="showPage('clients')">Clients</a></li>
                 <li><a href="#" onclick="showPage('demandes')">Demandes</a></li>
+                <li><a href="#" onclick="showPage('status-history')">Historique Statuts</a></li>
+                <li><a href="#" onclick="showPage('status-form')">Nouveau Statut</a></li>
                 <li><a href="#" onclick="showPage('type-devis')">Types de Devis</a></li>
                 <li><a href="#" onclick="showPage('devis')">Devis</a></li>
+                <li><a href="#" onclick="showPage('devis-form')">Nouveau Devis</a></li>
             </ul>
         </nav>
     </aside>
 
     <main id="app">
         <div class="header">
-            <h1 id="page-title">Dashboard</h1>
-            <button class="btn btn-primary" onclick="loadData()">Rafraîchir</button>
+            <h1 id="page-title">Gestion de Forage</h1>
         </div>
-
+        
         <div id="content" class="card">
             <p>Chargement des données...</p>
         </div>

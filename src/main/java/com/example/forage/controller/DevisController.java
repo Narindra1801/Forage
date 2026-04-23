@@ -21,7 +21,22 @@ public class DevisController {
     }
 
     @PostMapping
-    public void addDevis(@RequestBody Devis devis) {
-        devisService.createDevis(devis);
+    public void addDevis(@RequestBody com.example.forage.model.DevisRequestDTO dto) {
+        devisService.createDevisComplet(dto);
+    }
+
+    @GetMapping("/chiffre-affaire")
+    public double checkChiffreAffaire() {
+        return devisService.getChiffreAffaire();
+    }
+
+    @GetMapping("/demande/{idDemande}")
+    public List<Devis> getDevisByDemande(@PathVariable int idDemande) {
+        return devisService.getDevisByDemande(idDemande);
+    }
+
+    @GetMapping("/type/{idType}")
+    public List<Devis> getDevisByType(@PathVariable int idType) {
+        return devisService.getDevisByType(idType);
     }
 }

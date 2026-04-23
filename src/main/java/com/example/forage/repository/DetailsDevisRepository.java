@@ -21,7 +21,8 @@ public class DetailsDevisRepository {
                         rs.getInt("id"),
                         rs.getInt("id_devis"),
                         rs.getString("libelle"),
-                        rs.getDouble("montant")
+                        rs.getDouble("pu"),
+                        rs.getInt("quantite")
                     ));
                 }
             }
@@ -32,12 +33,13 @@ public class DetailsDevisRepository {
     }
 
     public void save(DetailsDevis detail) {
-        String sql = "INSERT INTO t_details_devis (id_devis, libelle, montant) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO t_details_devis (id_devis, libelle, pu, quantite) VALUES (?, ?, ?, ?)";
         try (Connection conn = dbconnexion.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, detail.getIdDevis());
             pstmt.setString(2, detail.getLibelle());
-            pstmt.setDouble(3, detail.getMontant());
+            pstmt.setDouble(3, detail.getPu());
+            pstmt.setInt(4, detail.getQuantite());
             pstmt.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();

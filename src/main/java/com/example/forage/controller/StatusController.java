@@ -1,6 +1,7 @@
 package com.example.forage.controller;
 
 import com.example.forage.model.Status;
+import com.example.forage.model.StatusStatDTO;
 import com.example.forage.services.StatusService;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -18,5 +19,10 @@ public class StatusController {
     @GetMapping
     public List<Status> getAllStatus() {
         return statusService.getAllStatus();
+    }
+
+    @GetMapping("/stat-status")
+    public List<StatusStatDTO> getStatStatus() {
+        return statusService.getStatusStats();
     }
 }

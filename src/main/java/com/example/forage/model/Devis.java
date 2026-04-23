@@ -1,17 +1,17 @@
 package com.example.forage.model;
 
-import java.sql.Date;
+import java.time.LocalDateTime;
 
 public class Devis {
     private int id;
     private int idTypeDevis;
     private int idDemande;
     private double montantTotal;
-    private Date daty;
+    private LocalDateTime daty;
 
     public Devis() {}
 
-    public Devis(int id, int idTypeDevis, int idDemande, double montantTotal, Date daty) {
+    public Devis(int id, int idTypeDevis, int idDemande, double montantTotal, LocalDateTime daty) {
         this.id = id;
         this.idTypeDevis = idTypeDevis;
         this.idDemande = idDemande;
@@ -27,6 +27,6 @@ public class Devis {
     public void setIdDemande(int idDemande) { this.idDemande = idDemande; }
     public double getMontantTotal() { return montantTotal; }
     public void setMontantTotal(double montantTotal) { this.montantTotal = montantTotal; }
-    public Date getDaty() { return daty; }
-    public void setDaty(Date daty) { this.daty = daty; }
+    public LocalDateTime getDaty() { return daty; }
+    public void setDaty(LocalDateTime daty) { this.daty = daty; }
 }

@@ -1,19 +1,19 @@
 package com.example.forage.model;
 
-import java.sql.Date;
+import java.time.LocalDateTime;
 
 public class Demande {
     private int id;
     private int idClient;
     private String district;
     private String lieu;
-    private Date daty;
+    private LocalDateTime daty;
     private String status;
     private String clientName;
 
     public Demande() {}
 
-    public Demande(int id, int idClient, String district, String lieu, Date daty, String status, String clientName) {
+    public Demande(int id, int idClient, String district, String lieu, LocalDateTime daty, String status, String clientName) {
         this.id = id;
         this.idClient = idClient;
         this.district = district;
@@ -31,8 +31,8 @@ public class Demande {
     public void setDistrict(String district) { this.district = district; }
     public String getLieu() { return lieu; }
     public void setLieu(String lieu) { this.lieu = lieu; }
-    public Date getDaty() { return daty; }
-    public void setDaty(Date daty) { this.daty = daty; }
+    public LocalDateTime getDaty() { return daty; }
+    public void setDaty(LocalDateTime daty) { this.daty = daty; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
     public String getClientName() { return clientName; }
